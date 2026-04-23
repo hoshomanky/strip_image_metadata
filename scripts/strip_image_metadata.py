@@ -84,6 +84,14 @@ def iter_image_files(input_path: Path, recursive: bool) -> list[Path]:
     )
 
 
+def _is_relative_to(path: Path, other: Path) -> bool:
+    try:
+        path.relative_to(other)
+        return True
+    except ValueError:
+        return False
+
+
 def strip_jpeg_metadata(data: bytes) -> bytes:
     if not data.startswith(JPEG_SOI):
         raise MetadataStripError("Invalid JPEG signature")
@@ -368,6 +376,11 @@ def process_path(
     flagged = 0
 
     for source in files:
+        if not scan_only and _is_relative_to(source, output_dir):
+            skipped += 1
+            print(f"SKIP  {source} (inside output directory)")
+            continue
+
         try:
             data = source.read_bytes()
             if scan_only:

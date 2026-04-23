@@ -23,6 +23,27 @@ python scripts/strip_image_metadata.py ./images --output-dir ./cleaned --recursi
 python scripts/strip_image_metadata.py ./images --output-dir ./cleaned --recursive --overwrite
 ```
 
+## GUI / EXE
+
+For a double-click workflow on Windows:
+
+```bash
+build_exe.bat
+```
+
+This creates:
+
+```text
+dist\strip_image_metadata_gui.exe
+```
+
+You can copy that `.exe` into any folder that contains images, then double-click it:
+
+- It uses the executable's folder as the input directory.
+- It asks whether to process subfolders recursively.
+- It writes cleaned files into `cleaned_output` inside that same folder.
+- It keeps original files untouched.
+
 ## Behavior
 
 - Writes cleaned files to the output directory.

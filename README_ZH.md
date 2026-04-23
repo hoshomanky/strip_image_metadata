@@ -40,6 +40,27 @@ python scripts/strip_image_metadata.py ./images --output-dir ./cleaned --recursi
 python scripts/strip_image_metadata.py ./images --output-dir ./cleaned --recursive --overwrite
 ```
 
+## 图形界面 / EXE
+
+如果你希望直接双击使用，可以先打包：
+
+```bash
+build_exe.bat
+```
+
+打包完成后会生成：
+
+```text
+dist\strip_image_metadata_gui.exe
+```
+
+把这个 `.exe` 复制到你要处理图片的目录里，然后双击即可：
+
+- 程序会自动把 exe 所在目录当作输入目录
+- 会弹框询问是否递归处理下层文件夹
+- 清理后的文件会输出到当前目录下的 `cleaned_output`
+- 原图不会被直接覆盖
+
 ## 行为说明
 
 - `--scan-only` 只扫描并报告可疑元数据或容器标记，不会写出任何文件。
