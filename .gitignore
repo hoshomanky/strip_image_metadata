@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+
+.ai/
+.cursor/
+.github/
+.specs/
+
+test_cleaned/
