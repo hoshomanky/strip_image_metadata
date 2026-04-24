@@ -8,6 +8,7 @@ without intentionally altering image pixels.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import struct
 import sys
 from pathlib import Path
@@ -352,10 +353,17 @@ def scan_metadata(data: bytes, suffix: str) -> list[str]:
     raise MetadataStripError(f"Unsupported file type: {suffix}")
 
 
-def output_path_for(source: Path, input_root: Path, output_dir: Path) -> Path:
+def safe_output_name(source: Path, input_root: Path) -> str:
     if input_root.is_file():
-        return output_dir / source.name
-    return output_dir / source.relative_to(input_root)
+        identity = str(source.resolve())
+    else:
+        identity = source.relative_to(input_root).as_posix()
+    digest = hashlib.sha256(identity.encode("utf-8", "surrogatepass")).hexdigest()[:12]
+    return f"cleaned_{digest}{source.suffix.lower()}"
+
+
+def output_path_for(source: Path, input_root: Path, output_dir: Path) -> Path:
+    return output_dir / safe_output_name(source, input_root)
 
 
 def process_path(
